@@ -119,11 +119,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // відкриття модального вікна
-    var link = document.querySelector("a[href='/privacy-policy']");
-    link.addEventListener("click", function (event) {
-        event.preventDefault();
-        toggleModal();
-    });
+    var link = document.querySelector("a[href='#privacyPolicyModal']");
+    if (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            toggleModal();
+        });
+    }
 
     // закриття модального вікна
     var span = document.getElementsByClassName("close")[0];

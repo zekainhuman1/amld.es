@@ -2,8 +2,10 @@
 RewriteEngine On
 RewriteBase /
 
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# Єдиний 301-редирект: будь-який HTTP або www → https://amld.es/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.amld\.es$ [NC]
+RewriteRule ^(.*)$ https://amld.es/$1 [R=301,L,NE]
 
 # Перенаправлення без .html
 RewriteCond %{REQUEST_FILENAME}.html -f
@@ -30,21 +32,40 @@ AddType image/avif .avif
 # Caching статичних файлів (оптимізація швидкості)
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType image/jpg "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/gif "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType application/manifest+json "access plus 1 week"
-  ExpiresDefault "access plus 2 days"
+  ExpiresDefault "access plus 0 seconds"
 </IfModule>
 
-# Заголовки безпеки
+# Заголовки безпеки та Cache-Control
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+
+  # HTML: завжди перевіряти свіжість на сервері (щоб після білду Vite не кешувалися старі хеші)
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Хешовані Vite-асети (JS/CSS) та шрифти: 1 рік immutable
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Зображення та іконки: 30 днів
+  <FilesMatch "\.(avif|webp|png|jpg|jpeg|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
 </IfModule>

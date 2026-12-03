@@ -6,6 +6,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+passwords.txt
+passwords.txt*
+bfg-1.14.0.jar*
+bfg-1.14.0.jar
 
 node_modules
 dist

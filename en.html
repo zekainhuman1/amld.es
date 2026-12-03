@@ -48,10 +48,15 @@
   <meta property="og:site_name" content="American Leaks Detection" />
   <meta property="og:locale" content="en_ES" />
 
-  <!-- CSS -->
+  <!-- CSS & Preloads -->
+  <link rel="preload" href="/img/hero1.avif" as="image" fetchpriority="high"
+    imagesrcset="/img/hero1x360.avif 360w, /img/hero1.avif 558w"
+    imagesizes="(max-width: 767px) 360px, 558px" />
+  <link rel="preload" href="/fonts/Cyntho_Slab_Pro_Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cyntho-slab-pro-bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./src/normalize.min.css" />
   <link rel="stylesheet" href="./src/style.min.css" />
-  <link rel="preload" href="/img/hero1.avif" as="image" />
 
   <!-- Icons -->
   <link rel="apple-touch-icon" sizes="57x57" href="./ico/apple-icon-57x57.png" />
@@ -68,7 +73,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./ico/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="./ico/favicon-96x96.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./ico/favicon-16x16.png" />
-  <link rel="icon" type="image/svg+xml" href="./ico/favicon.svg" />
   <link rel="manifest" href="./manifest.json" />
 
   <!-- Structured Data -->
@@ -222,34 +226,40 @@
       <div class="carousel">
         <div class="carousel__content">
           <picture class="carousel__item">
-            <source srcset="/img/hero1.avif" type="image/avif">
+            <source srcset="/img/hero1x360.avif 360w, /img/hero1.avif 558w" sizes="(max-width: 767px) 360px, 558px"
+              type="image/avif">
             <source srcset="/img/hero1.webp" type="image/webp">
-            <img src="/img/hero1.jpg" width="558" height="500" alt="hero image" fetchpriority="high">
+            <img src="/img/hero1.jpg" width="558" height="500" alt="hero image" fetchpriority="high" decoding="async">
           </picture>
           <picture class="carousel__item">
-            <source srcset="/img/hero2.avif" type="image/avif">
+            <source srcset="/img/hero2x360.avif 360w, /img/hero2.avif 558w" sizes="(max-width: 767px) 360px, 558px"
+              type="image/avif">
             <source srcset="/img/hero2.webp" type="image/webp">
-            <img src="/img/hero2.jpg" width="558" height="500" alt="hero image">
+            <img src="/img/hero2.jpg" width="558" height="500" alt="hero image" loading="lazy" decoding="async">
           </picture>
           <picture class="carousel__item">
-            <source srcset="/img/hero3.avif" type="image/avif">
+            <source srcset="/img/hero3x360.avif 360w, /img/hero3.avif 558w" sizes="(max-width: 767px) 360px, 558px"
+              type="image/avif">
             <source srcset="/img/hero3.webp" type="image/webp">
-            <img src="/img/hero3.jpg" width="558" height="500" alt="hero image">
+            <img src="/img/hero3.jpg" width="558" height="500" alt="hero image" loading="lazy" decoding="async">
           </picture>
           <picture class="carousel__item">
-            <source srcset="/img/hero4.avif" type="image/avif">
+            <source srcset="/img/hero4x360.avif 360w, /img/hero4.avif 558w" sizes="(max-width: 767px) 360px, 558px"
+              type="image/avif">
             <source srcset="/img/hero4.webp" type="image/webp">
-            <img src="/img/hero4.jpg" width="558" height="500" alt="hero image">
+            <img src="/img/hero4.jpg" width="558" height="500" alt="hero image" loading="lazy" decoding="async">
           </picture>
           <picture class="carousel__item">
-            <source srcset="/img/hero5.avif" type="image/avif">
+            <source srcset="/img/hero5x360.avif 360w, /img/hero5.avif 558w" sizes="(max-width: 767px) 360px, 558px"
+              type="image/avif">
             <source srcset="/img/hero5.webp" type="image/webp">
-            <img src="/img/hero5.jpg" width="558" height="500" alt="hero image">
+            <img src="/img/hero5.jpg" width="558" height="500" alt="hero image" loading="lazy" decoding="async">
           </picture>
           <picture class="carousel__item">
-            <source srcset="/img/hero6.avif" type="image/avif">
+            <source srcset="/img/hero6x360.avif 360w, /img/hero6.avif 558w" sizes="(max-width: 767px) 360px, 558px"
+              type="image/avif">
             <source srcset="/img/hero6.webp" type="image/webp">
-            <img src="/img/hero6.jpg" width="558" height="500" alt="hero image">
+            <img src="/img/hero6.jpg" width="558" height="500" alt="hero image" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="carousel__pagination"></div>
@@ -383,7 +393,7 @@
         <picture class="aboutUs__img">
           <source srcset="/img/teams.avif" type="image/avif">
           <source srcset="/img/teams.webp" type="image/webp">
-          <img src="/img/teams.jpg" width="350" height="350" alt="teams photo">
+          <img src="/img/teams.jpg" width="350" height="350" alt="teams photo" loading="lazy" decoding="async">
         </picture>
         <div class="aboutUs__content">
           <p>
@@ -463,7 +473,7 @@
           <picture class="techMeans__img">
             <source srcset="/img/Geophone.avif" type="image/avif">
             <source srcset="/img/Geophone.webp" type="image/webp">
-            <img src="/img/Geophone.png" width="200" height="265" alt="Geophone">
+            <img src="/img/Geophone.png" width="200" height="265" alt="Geophone" loading="lazy" decoding="async">
           </picture>
           <div class="techMeans__description">
             <h3 class="techMeans__title--item">Geophone</h3>
@@ -477,7 +487,7 @@
           <picture class="techMeans__img">
             <source srcset="/img/Tracer_gas.avif" type="image/avif">
             <source srcset="/img/Tracer_gas.webp" type="image/webp">
-            <img src="/img/Tracer_gas.png" width="200" height="265" alt="Tracer gas">
+            <img src="/img/Tracer_gas.png" width="200" height="265" alt="Tracer gas" loading="lazy" decoding="async">
           </picture>
           <div class="techMeans__description">
             <h3 class="techMeans__title--item">Tracer gas</h3>
@@ -491,7 +501,7 @@
           <picture class="techMeans__img">
             <source srcset="/img/Micro_camera.avif" type="image/avif">
             <source srcset="/img/Micro_camera.webp" type="image/webp">
-            <img src="/img/Micro_camera.png" width="200" height="265" alt="Micro camera">
+            <img src="/img/Micro_camera.png" width="200" height="265" alt="Micro camera" loading="lazy" decoding="async">
           </picture>
           <div class="techMeans__description">
             <h3 class="techMeans__title--item">Micro camera</h3>
@@ -505,7 +515,7 @@
           <picture class="techMeans__img">
             <source srcset="/img/Probe_localization.avif" type="image/avif">
             <source srcset="/img/Probe_localization.webp" type="image/webp">
-            <img src="/img/Probe_localization.png" width="200" height="265" alt="Probe localization">
+            <img src="/img/Probe_localization.png" width="200" height="265" alt="Probe localization" loading="lazy" decoding="async">
           </picture>
           <div class="techMeans__description">
             <h3 class="techMeans__title--item">Probe localization</h3>
@@ -519,7 +529,7 @@
           <picture class="techMeans__img">
             <source srcset="/img/Thermographic.avif" type="image/avif">
             <source srcset="/img/Thermographic.webp" type="image/webp">
-            <img src="/img/Thermographic.png" width="200" height="265" alt="Thermographic">
+            <img src="/img/Thermographic.png" width="200" height="265" alt="Thermographic" loading="lazy" decoding="async">
           </picture>
           <div class="techMeans__description">
             <h3 class="techMeans__title--item">Thermographic</h3>
@@ -533,7 +543,7 @@
           <picture class="techMeans__img">
             <source srcset="/img/Repair_with_a_guarantee.avif" type="image/avif">
             <source srcset="/img/Repair_with_a_guarantee.webp" type="image/webp">
-            <img src="/img/Repair_with_a_guarantee.png" width="200" height="265" alt="Repair with a guarantee">
+            <img src="/img/Repair_with_a_guarantee.png" width="200" height="265" alt="Repair with a guarantee" loading="lazy" decoding="async">
           </picture>
           <div class="techMeans__description">
             <h3 class="techMeans__title--item">Repair with a guarantee</h3>
@@ -546,7 +556,7 @@
           <picture class="techMeans__img">
             <source srcset="/img/Bucket_test.avif" type="image/avif">
             <source srcset="/img/Bucket_test.webp" type="image/webp">
-            <img src="/img/Bucket_test.png" width="200" height="265" alt="Bucket test">
+            <img src="/img/Bucket_test.png" width="200" height="265" alt="Bucket test" loading="lazy" decoding="async">
           </picture>
           <div class="techMeans__description">
             <h3 class="techMeans__title--item">Bucket test</h3>
@@ -564,7 +574,7 @@
           <picture class="workProces__img">
             <source srcset="/img/Request.avif" type="image/avif">
             <source srcset="/img/Request.webp" type="image/webp">
-            <img src="/img/Request.png" width="150" height="150" alt="Request">
+            <img src="/img/Request.png" width="150" height="150" alt="Request" loading="lazy" decoding="async">
           </picture>
           <div class="workProces__description">
             <h3 class="workProces__title--item">Request</h3>
@@ -576,7 +586,7 @@
           <picture class="workProces__img">
             <source srcset="/img/Departure_of_a_specialist.avif" type="image/avif">
             <source srcset="/img/Departure_of_a_specialist.webp" type="image/webp">
-            <img src="/img/Departure_of_a_specialist.png" width="150" height="150" alt="Departure of a specialist">
+            <img src="/img/Departure_of_a_specialist.png" width="150" height="150" alt="Departure of a specialist" loading="lazy" decoding="async">
           </picture>
           <div class="workProces__description">
             <h3 class="workProces__title--item">Departure of a specialist</h3>
@@ -588,7 +598,7 @@
           <picture class="workProces__img">
             <source srcset="/img/Execution_of_work.avif" type="image/avif">
             <source srcset="/img/Execution_of_work.webp" type="image/webp">
-            <img src="/img/Execution_of_work.png" width="150" height="150" alt="Execution of work">
+            <img src="/img/Execution_of_work.png" width="150" height="150" alt="Execution of work" loading="lazy" decoding="async">
           </picture>
           <div class="workProces__description">
             <h3 class="workProces__title--item">Execution of work</h3>
@@ -600,7 +610,7 @@
           <picture class="workProces__img">
             <source srcset="/img/Acceptance_of_works.avif" type="image/avif">
             <source srcset="/img/Acceptance_of_works.webp" type="image/webp">
-            <img src="/img/Acceptance_of_works.png" width="150" height="150" alt="Acceptance of works">
+            <img src="/img/Acceptance_of_works.png" width="150" height="150" alt="Acceptance of works" loading="lazy" decoding="async">
           </picture>
           <div class="workProces__description">
             <h3 class="workProces__title--item">Acceptance of works</h3>
@@ -613,16 +623,15 @@
     </section>
     <section class="dangerous" aria-labelledby="dangerous-title">
       <h2 class="dangerous__title" id="dangerous-title">Why leaks appear and why they are dangerous</h2>
-      <picture class="dangerous__background">
-        <source srcset="/img/videoplayback.avif" type="image/avif">
+      <picture class="dangerous__background" aria-hidden="true">
         <source srcset="/img/videoplayback.webp" type="image/webp">
-        <img src="/img/videoplayback.jpg" alt="videoplayback" loading="lazy">
+        <img src="/img/videoplayback.jpg" alt="" loading="lazy" decoding="async">
       </picture>
       <div class="dangerous__content">
         <picture class="dangerous__img">
           <source srcset="/img/house450w.avif" type="image/avif">
           <source srcset="/img/house450w.webp" type="image/webp">
-          <img src="/img/house450w.png" width="450" height="300" alt="house">
+          <img src="/img/house450w.png" width="450" height="300" alt="house" loading="lazy" decoding="async">
         </picture>
         <div class="dengerous__text">
           <p><strong>The danger of leaks is not to be underestimated. Here are some of the consequences:</strong></p>
@@ -646,7 +655,7 @@
         <picture class="dangerous__img">
           <source srcset="/img/pipe450w.avif" type="image/avif">
           <source srcset="/img/pipe450w.webp" type="image/webp">
-          <img src="/img/pipe450w.png" width="450" height="300" alt="pipe">
+          <img src="/img/pipe450w.png" width="450" height="300" alt="pipe" loading="lazy" decoding="async">
         </picture>
       </div>
       <h3>To protect yourself and your property — you can contact the company «AMERICAN LEAKS DETECTIONS» and our
@@ -664,17 +673,17 @@
           <picture class="reviews__item">
             <source srcset="/img/comment_1.avif" type="image/avif">
             <source srcset="/img/comment_1.webp" type="image/webp">
-            <img src="/img/comment_1.png" width="600" height="282" alt="Review 1">
+            <img src="/img/comment_1.png" width="600" height="282" alt="Review 1" loading="lazy" decoding="async">
           </picture>
           <picture class="reviews__item">
             <source srcset="/img/comment_2.avif" type="image/avif">
             <source srcset="/img/comment_2.webp" type="image/webp">
-            <img src="/img/comment_2.png" width="600" height="282" alt="Review 2">
+            <img src="/img/comment_2.png" width="600" height="282" alt="Review 2" loading="lazy" decoding="async">
           </picture>
           <picture class="reviews__item">
             <source srcset="/img/comment_3.avif" type="image/avif">
             <source srcset="/img/comment_3.webp" type="image/webp">
-            <img src="/img/comment_3.png" width="600" height="282" alt="Review 3">
+            <img src="/img/comment_3.png" width="600" height="282" alt="Review 3" loading="lazy" decoding="async">
           </picture>
         </div>
         <button class="reviews__nav reviews__nav--next" aria-label="Next review"></button>
@@ -692,15 +701,15 @@
         </div>
         <div class="contactUs__bottom">
           <p class="contactUs__dif">You can also contact us by:</p>
-          <div class="contact__link"><img src="/svg/mail.svg" alt="mail"><a
+          <div class="contact__link"><img src="/svg/mail.svg" alt="mail" loading="lazy" decoding="async"><a
               href="mailto:info@amld.es&subject=вопрос">info@amld.es</a><br></div>
-          <div class="contact__link"><img src="/svg/phone.svg" alt="phone number"><a href="tel:+34952783606">952 78 36
+          <div class="contact__link"><img src="/svg/phone.svg" alt="phone number" loading="lazy" decoding="async"><a href="tel:+34952783606">952 78 36
               06</a><br></div>
-          <div class="contact__link"><img src="/svg/mobile.svg" alt="mobile number"><a href="tel:+34672175080">672 17 50
+          <div class="contact__link"><img src="/svg/mobile.svg" alt="mobile number" loading="lazy" decoding="async"><a href="tel:+34672175080">672 17 50
               80</a><br></div>
-          <div class="contact__link"><img src="/svg/tg.svg" alt="telegram"><a
+          <div class="contact__link"><img src="/svg/tg.svg" alt="telegram" loading="lazy" decoding="async"><a
               href="tg://resolve?domain=zekainhuman">Telegram</a><br></div>
-          <div class="contact__link"><img src="/svg/viber.svg" alt="viber"><a
+          <div class="contact__link"><img src="/svg/viber.svg" alt="viber" loading="lazy" decoding="async"><a
               href="viber://chat?number=%2B380993219864">Viber</a><br></div>
         </div>
       </div>
@@ -723,7 +732,7 @@
           <input type="text" name="website" id="website" autocomplete="off" tabindex="-1">
         </div>
 
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAABc7APMYAA4kG4eV"></div>
+        <div id="cfTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAABc7APMYAA4kG4eV"></div>
 
         <button type="submit" class="contactUs__button">Send</button>
         <p class="contactUs__error" id="errorMessage" aria-live="polite" role="alert"></p>
@@ -835,7 +844,6 @@
   </div>
 
   <script type="module" src="/src/main.min.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 
 </html>

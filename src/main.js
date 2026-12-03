@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (carouselItems.length) {
-        setInterval(nextHeroItem, 3000);
+        setInterval(nextHeroItem, 6000);
     }
 
     // Модальне вікно політики конфіденційності

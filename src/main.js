@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const formData = new FormData(this);
 
             try {
-                const response = await fetch('./contact.php', {
+                const response = await fetch('/contact.php', {
                     method: 'POST',
                     body: formData
                 });
@@ -327,8 +327,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const languageButton = document.getElementById("languageSwitcher");
     if (languageButton) {
         languageButton.addEventListener("click", function () {
-            const isEnglish = window.location.pathname.startsWith("/en");
-            const newPath = isEnglish ? "/" : "/en";
+            const path = window.location.pathname.replace(/\/+$/, "") || "/";
+            let newPath;
+            if (path === "/en") {
+                newPath = "/";
+            } else if (path.startsWith("/en/")) {
+                newPath = path.slice(3) || "/";
+            } else if (path === "/") {
+                newPath = "/en";
+            } else {
+                newPath = "/en" + path;
+            }
             localStorage.setItem("selectedLanguage", newPath);
             window.location.href = newPath;
         });

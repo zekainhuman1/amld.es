@@ -1,17 +1,20 @@
-# Увімкнути mod_rewrite
+# Увімкнути mod_rewrite і вимкнути автослеш на папках (щоб /en працював поряд із /en/about)
+DirectorySlash Off
 RewriteEngine On
 RewriteBase /
 
-# Єдиний 301-редирект: будь-який HTTP або www → https://amld.es/
+# Єдиний 301-редирект: будь-кий HTTP або www → https://amld.es/
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.amld\.es$ [NC]
 RewriteRule ^(.*)$ https://amld.es/$1 [R=301,L,NE]
 
-# Прибираємо зайвий слеш на кінці URL (крім кореня /), напр. /en/ → /en
-RewriteCond %{REQUEST_FILENAME} !-d
+# Прибираємо зайвий слеш на кінці URL (крім кореня /), напр. /en/ → /en, /en/about/ → /en/about
 RewriteRule ^(.+)/$ https://amld.es/$1 [R=301,L,NE]
 
-# Перенаправлення без .html
+# Явно обслуговуємо /en файлом en.html, навіть якщо існує папка /en/ для підсторінок
+RewriteRule ^en$ en.html [NC,L]
+
+# Перенаправлення без .html (працює для /about, /contact, /faq та /en/about тощо)
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([^\.]+)$ $1.html [NC,L]
 

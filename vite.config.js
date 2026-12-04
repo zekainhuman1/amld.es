@@ -41,7 +41,13 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 spain: resolve(__dirname, 'index.html'),
+                about: resolve(__dirname, 'about.html'),
+                contact: resolve(__dirname, 'contact.html'),
+                faq: resolve(__dirname, 'faq.html'),
                 ingles: resolve(__dirname, 'en.html'),
+                enAbout: resolve(__dirname, 'en/about.html'),
+                enContact: resolve(__dirname, 'en/contact.html'),
+                enFaq: resolve(__dirname, 'en/faq.html'),
             },
         },
     },

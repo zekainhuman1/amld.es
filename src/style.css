@@ -926,7 +926,8 @@ p {
 .reviews__carousel {
   position: relative;
   overflow: hidden;
-  max-width: 600px;
+  width: 100%;
+  max-width: 640px;
   margin: 0 auto;
 }
 
@@ -938,6 +939,50 @@ p {
 .reviews__item {
   flex: 0 0 100%;
   max-width: 100%;
+  box-sizing: border-box;
+}
+
+.reviews__card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-sm);
+  padding: 2rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  min-height: 240px;
+}
+
+.reviews__stars {
+  color: #f59e0b;
+  font-size: 1.25rem;
+  letter-spacing: 0.15rem;
+  line-height: 1;
+}
+
+.reviews__quote {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  line-height: 1.55;
+}
+
+.reviews__divider {
+  width: 72px;
+  height: 2px;
+  background-color: var(--color-accent);
+  opacity: 0.7;
+}
+
+.reviews__author {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-brand);
+  font-size: var(--font-size-h3);
 }
 
 .reviews__img {
@@ -1484,6 +1529,10 @@ textarea.contactUs__input {
 
   .reviews__nav {
     display: none;
+  }
+
+  .reviews__card {
+    padding: 1.5rem 1.25rem;
   }
 
   .burger-menu {

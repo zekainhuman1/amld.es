@@ -88,69 +88,156 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "American Leaks Detection",
-    "description": "Detección y reparación de daños causados por fugas de agua ocultas. ¡Llama ahora, nuestro equipo está disponible 24/7!",
-    "url": "https://www.amld.es",
-    "telephone": "+34 952 78 36 06",
-    "priceRange": "€€",
-    "contactPoint": [{
-      "@type": "ContactPoint",
-      "telephone": "+34 672 17 50 80",
-      "contactType": "Servicio al Cliente",
-      "areaServed": "ES",
-      "availableLanguage": ["Spanish", "English"]
-    }],
-    "email": "info@amld.es",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Calle Uranio 22, Polígono Industrial La Ermita",
-      "addressLocality": "Marbella",
-      "addressRegion": "Málaga",
-      "postalCode": "29603",
-      "addressCountry": "ES"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 36.5124,
-      "longitude": -4.8689
-    },
-    "openingHours": "Mo-Su 00:00-23:59",
-    "logo": "https://www.amld.es/img/amld_wl@2x.png",
-    "image": "https://www.amld.es/img/teams.jpg",
-    "sameAs": [
-      "https://www.facebook.com/profile.php?id=100080224553761",
-      "https://www.instagram.com/amldes.es/"
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Servicios",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Redes Generales" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fuente decorativa" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Balnearios, fuentes y lagos artificiales" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lavabo de baño" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sanitarios" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistema de calefacción por suelo radiante" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Calefacción por suelo" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Abrazaderas de tubería" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Eliminación de fugas" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistema de piscina" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Piscinas y jacuzzis" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño de casa y jardín" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fugas en casas y jardines" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Unidad de aire acondicionado" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Acondicionamiento" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cascada decorativa" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cascadas artificiales y alcantarillas en el sistema" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detector de fugas de gas" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de fugas de gas" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Microchip para automatización" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de tubos con chip de seguimiento" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cubo de filtración de agua" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Medición de fugas mediante balde" } }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://amld.es/#organization",
+        "name": "American Leaks Detection",
+        "alternateName": "AMLD",
+        "url": "https://amld.es/",
+        "foundingDate": "2000",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://amld.es/img/amld_wl@2x.png"
+        },
+        "email": "info@amld.es",
+        "telephone": "+34 952 78 36 06",
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100080224553761",
+          "https://www.instagram.com/miguel_amld"
+        ]
+      },
+      {
+        "@type": ["Plumber", "HomeAndConstructionBusiness"],
+        "@id": "https://amld.es/#localbusiness",
+        "parentOrganization": {
+          "@id": "https://amld.es/#organization"
+        },
+        "name": "American Leaks Detection",
+        "description": "Detección y reparación de fugas de agua ocultas sin obras en Marbella y Costa del Sol. Servicio de urgencias 24/7 en viviendas, piscinas y tuberías.",
+        "url": "https://amld.es/",
+        "telephone": "+34 952 78 36 06",
+        "email": "info@amld.es",
+        "priceRange": "€€",
+        "logo": "https://amld.es/img/amld_wl@2x.png",
+        "image": "https://amld.es/img/teams.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle Uranio 22, Polígono Industrial La Ermita",
+          "addressLocality": "Marbella",
+          "addressRegion": "Málaga",
+          "postalCode": "29603",
+          "addressCountry": "ES"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 36.5124,
+          "longitude": -4.8689
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+34 952 78 36 06",
+            "contactType": "Atención al Cliente / Oficina",
+            "areaServed": "ES",
+            "availableLanguage": ["Spanish", "English"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+34 672 17 50 80",
+            "contactType": "WhatsApp / Emergencias 24/7",
+            "url": "https://wa.me/34672175080",
+            "areaServed": "ES",
+            "availableLanguage": ["Spanish", "English"]
+          }
+        ],
+        "areaServed": [
+          { "@type": "City", "name": "Marbella" },
+          { "@type": "City", "name": "Málaga" },
+          { "@type": "City", "name": "Sotogrande" },
+          { "@type": "City", "name": "Estepona" },
+          { "@type": "City", "name": "Mijas" },
+          { "@type": "City", "name": "Fuengirola" },
+          { "@type": "City", "name": "Benalmádena" },
+          { "@type": "City", "name": "San Pedro de Alcántara" },
+          { "@type": "City", "name": "Cádiz" },
+          { "@type": "Place", "name": "Costa del Sol" }
+        ],
+        "serviceArea": {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": 36.5124,
+            "longitude": -4.8689
+          },
+          "geoRadius": 70000
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100080224553761",
+          "https://www.instagram.com/miguel_amld"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de detección y reparación de fugas",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de fugas en redes generales y tuberías" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de fugas en viviendas y jardines" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de fugas en interiores y sanitarios" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de fugas en piscinas y jacuzzis" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnóstico en spas, fuentes y lagos artificiales" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de fugas en suelo radiante" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Localización de fugas en sistemas de aire acondicionado" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Detección de fugas de gas con gas trazador" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Localización de tuberías con sonda electromagnética" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prueba de pérdida de agua mediante balde (Bucket test)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reparación sin obras y eliminación de fugas con garantía" } }
+          ]
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "bestRating": "5",
+          "worstRating": "1",
+          "reviewCount": "3"
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Manuel Garcia Mendes" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "¡Gracias por su ayuda! El técnico llegó puntual, fue profesional, directo y trabajó rápido. Ya es la segunda vez que contratamos sus servicios: en ambas ocasiones quedamos muy satisfechos y además nos aplicaron un descuento."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Teresa Gomes" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Todo superó nuestras expectativas. Llegó puntual, localizó la fuga en la piscina y la reparó. ¡Un 20 sobre 10!"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Carlos Rodrigues" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Hoy tuve que llamar a American Leaks Detection. Un trabajo muy bien coordinado: atención telefónica muy diligente y los técnicos llegaron exactamente a la hora acordada. El trabajo se realizó con rapidez, calidad y mucho cuidado. Muy satisfecho con esta empresa; a partir de ahora, solo trabajaré con ellos."
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -175,7 +262,7 @@
         <li class="nav__menu-item" role="none"><a href="#techMeans" role="menuitem">Medios técnicos</a></li>
         <li class="nav__menu-item" role="none"><a href="#contactUs" role="menuitem">Contactos</a></li>
         <li role="none">
-          <a href="https://wa.me/message/DGPSDLI4ONGJD1" class="burger-menu__callNow shine" aria-label="Llamar Ahora"
+          <a href="https://wa.me/34672175080?text=Hola%2C%20necesito%20ayuda%20con%20una%20fuga%20de%20agua.%20%C2%BFPueden%20ayudarme%3F" class="burger-menu__callNow shine" aria-label="Llamar Ahora"
             role="menuitem" tabindex="0" target="_blank" rel="noopener noreferrer">
             <img class="whatsapp__img" src="/svg/whatsapp2.svg" alt="whatsapp call now">
             <span>Llamar Ahora</span>
@@ -184,7 +271,7 @@
       </ul>
 
       <div class="whatsapp">
-        <a href="https://wa.me/message/DGPSDLI4ONGJD1" class="whatsapp__button" aria-label="WhatsApp - Contáctanos"
+        <a href="https://wa.me/34672175080?text=Hola%2C%20necesito%20ayuda%20con%20una%20fuga%20de%20agua.%20%C2%BFPueden%20ayudarme%3F" class="whatsapp__button" aria-label="WhatsApp - Contáctanos"
           role="button" tabindex="0" target="_blank" rel="noopener noreferrer">
           <img class="whatsapp__img" src="/svg/whatsapp2.svg" alt="whatsapp call now">
           <span class="whatsapp__text">WhatsApp</span>
@@ -211,12 +298,12 @@
       <div class="hero__content">
         <div class="hero__title">
           <h1 class="title" id="hero-title">DETECCIÓN <span class="first">FUGAS<span class="second">FUGAS</span></span>
-            de agua con equipos americano</h1>
+            de agua con equipos americanos</h1>
           <p class="hero__text">¡Detección y reparación de daños causados por fugas de agua ocultas! <br>
             Llame ahora, nuestro equipo está listo para ayudar las <b>24&nbsp;horas.</b></p>
         </div>
         <div class="hero__buttons">
-          <a href="https://wa.me/message/DGPSDLI4ONGJD1" class="callNow shine" aria-label="Llamar Ahora" role="button"
+          <a href="https://wa.me/34672175080?text=Hola%2C%20necesito%20ayuda%20con%20una%20fuga%20de%20agua.%20%C2%BFPueden%20ayudarme%3F" class="callNow shine" aria-label="Llamar Ahora" role="button"
             tabindex="0" target="_blank" rel="noopener noreferrer">
             <img class="whatsapp__img" src="/svg/whatsapp2.svg" alt="whatsapp call now">
             <span>Llamar Ahora</span>
@@ -680,21 +767,24 @@
       <div class="reviews__carousel" role="region" aria-labelledby="reviews-title">
         <button class="reviews__nav reviews__nav--prev" aria-label="Previous review"></button>
         <div class="reviews__content">
-          <picture class="reviews__item">
-            <source srcset="/img/comment_1ES.avif" type="image/avif">
-            <source srcset="/img/comment_1ES.webp" type="image/webp">
-            <img src="/img/comment_1ES.png" width="600" height="282" alt="Review 1" loading="lazy" decoding="async">
-          </picture>
-          <picture class="reviews__item">
-            <source srcset="/img/comment_2ES.avif" type="image/avif">
-            <source srcset="/img/comment_2ES.webp" type="image/webp">
-            <img src="/img/comment_2ES.png" width="600" height="282" alt="Review 2" loading="lazy" decoding="async">
-          </picture>
-          <picture class="reviews__item">
-            <source srcset="/img/comment_3ES.avif" type="image/avif">
-            <source srcset="/img/comment_3ES.webp" type="image/webp">
-            <img src="/img/comment_3ES.png" width="600" height="282" alt="Review 3" loading="lazy" decoding="async">
-          </picture>
+          <article class="reviews__item reviews__card">
+            <div class="reviews__stars" aria-label="Valoración: 5 de 5 estrellas">★★★★★</div>
+            <blockquote class="reviews__quote">«¡Gracias por su ayuda! El técnico llegó puntual, fue profesional, directo y trabajó rápido. Ya es la segunda vez que contratamos sus servicios: en ambas ocasiones quedamos muy satisfechos y además nos aplicaron un descuento.»</blockquote>
+            <div class="reviews__divider" aria-hidden="true"></div>
+            <cite class="reviews__author">Manuel Garcia Mendes</cite>
+          </article>
+          <article class="reviews__item reviews__card">
+            <div class="reviews__stars" aria-label="Valoración: 5 de 5 estrellas">★★★★★</div>
+            <blockquote class="reviews__quote">«Todo superó nuestras expectativas. Llegó puntual, localizó la fuga en la piscina y la reparó. ¡Un 20 sobre 10!»</blockquote>
+            <div class="reviews__divider" aria-hidden="true"></div>
+            <cite class="reviews__author">Teresa Gomes</cite>
+          </article>
+          <article class="reviews__item reviews__card">
+            <div class="reviews__stars" aria-label="Valoración: 5 de 5 estrellas">★★★★★</div>
+            <blockquote class="reviews__quote">«Hoy tuve que llamar a American Leaks Detection. Un trabajo muy bien coordinado: atención telefónica muy diligente y los técnicos llegaron exactamente a la hora acordada. El trabajo se realizó con rapidez, calidad y mucho cuidado. Muy satisfecho con esta empresa; a partir de ahora, solo trabajaré con ellos.»</blockquote>
+            <div class="reviews__divider" aria-hidden="true"></div>
+            <cite class="reviews__author">Carlos Rodrigues</cite>
+          </article>
         </div>
         <button class="reviews__nav reviews__nav--next" aria-label="Next review"></button>
       </div>
@@ -712,7 +802,7 @@
         <div class="contactUs__bottom">
           <p class="contactUs__dif">También puede contactarnos por:</p>
           <div class="contact__link"><img src="/svg/mail.svg" alt="mail" loading="lazy" decoding="async"><a
-              href="mailto:info@amld.es&subject=вопрос">info@amld.es</a><br></div>
+              href="mailto:info@amld.es?subject=Consulta%20AMLD">info@amld.es</a><br></div>
           <div class="contact__link"><img src="/svg/phone.svg" alt="phone number" loading="lazy" decoding="async"><a href="tel:+34952783606">952 78 36
               06</a><br></div>
           <div class="contact__link"><img src="/svg/mobile.svg" alt="mobile number" loading="lazy" decoding="async"><a href="tel:+34672175080">672 17 50

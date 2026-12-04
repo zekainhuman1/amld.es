@@ -133,13 +133,13 @@ document.addEventListener("DOMContentLoaded", function () {
         modal.style.display = isExpanded ? "none" : "block";
     }
 
-    const privacyLink = document.querySelector("a[href='#privacyPolicyModal']");
-    if (privacyLink) {
-        privacyLink.addEventListener("click", function (event) {
+    document.addEventListener("click", function (event) {
+        const privacyTrigger = event.target.closest("a[href='#privacyPolicyModal']");
+        if (privacyTrigger) {
             event.preventDefault();
             toggleModal();
-        });
-    }
+        }
+    });
 
     const closeModalBtn = document.getElementsByClassName("close")[0];
     if (closeModalBtn) {
@@ -291,6 +291,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     this.reset();
                     errorElem.textContent = "Message sent successfully!";
                     errorElem.style.color = 'green';
+                    trackEvent('generate_lead', {
+                        event_category: 'lead',
+                        form_id: 'contactForm',
+                        page_path: window.location.pathname,
+                        page_language: pageLang
+                    });
                 } else {
                     errorElem.textContent = result.error || "An error occurred.";
                     errorElem.style.color = 'red';
@@ -364,4 +370,192 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     });
+
+    // GA4, Consent Mode v2 (GDPR / AEPD) та події конверсій
+    const GA_MEASUREMENT_ID = 'G-4D77SR04G2';
+    const CONSENT_STORAGE_KEY = 'amld_cookie_consent';
+    const pageLang = (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'es';
+    let gaInitialized = false;
+
+    function ensureGtagStub() {
+        window.dataLayer = window.dataLayer || [];
+        if (typeof window.gtag !== 'function') {
+            window.gtag = function () {
+                window.dataLayer.push(arguments);
+            };
+        }
+        return window.gtag;
+    }
+
+    function enableAnalytics() {
+        const gtag = ensureGtagStub();
+        if (!gaInitialized) {
+            gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                wait_for_update: 500
+            });
+            gtag('consent', 'update', {
+                ad_storage: 'granted',
+                ad_user_data: 'granted',
+                ad_personalization: 'granted',
+                analytics_storage: 'granted'
+            });
+            gtag('js', new Date());
+            gtag('config', GA_MEASUREMENT_ID);
+
+            const gaScript = document.createElement('script');
+            gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+            gaScript.async = true;
+            document.head.appendChild(gaScript);
+            gaInitialized = true;
+        } else {
+            gtag('consent', 'update', {
+                ad_storage: 'granted',
+                ad_user_data: 'granted',
+                ad_personalization: 'granted',
+                analytics_storage: 'granted'
+            });
+        }
+    }
+
+    function disableAnalytics() {
+        if (!gaInitialized && typeof window.gtag !== 'function') return;
+        const gtag = ensureGtagStub();
+        gtag('consent', 'update', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied'
+        });
+    }
+
+    function trackEvent(eventName, params) {
+        if (localStorage.getItem(CONSENT_STORAGE_KEY) !== 'granted' || typeof window.gtag !== 'function') return;
+        window.gtag('event', eventName, params);
+    }
+
+    function getClickLocation(element) {
+        if (element.closest('header')) return 'header';
+        if (element.closest('.hero, .page-hero')) return 'hero';
+        if (element.closest('footer')) return 'footer';
+        return 'body';
+    }
+
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const commonParams = {
+            event_category: 'engagement',
+            link_location: getClickLocation(link),
+            page_path: window.location.pathname,
+            page_language: pageLang
+        };
+
+        if (href.includes('wa.me/')) {
+            trackEvent('whatsapp_click', commonParams);
+        } else if (href.startsWith('tel:')) {
+            trackEvent('phone_click', {
+                ...commonParams,
+                phone_number: href.slice(4)
+            });
+        } else if (href.startsWith('mailto:')) {
+            trackEvent('email_click', commonParams);
+        }
+    });
+
+    const cookieCopy = pageLang === 'en'
+        ? {
+            ariaLabel: 'Cookie preferences',
+            message: 'We use analytics cookies (Google Analytics) to measure visits and improve our service.',
+            policyLabel: 'Privacy Policy',
+            reject: 'Reject',
+            accept: 'Accept',
+            footerLink: 'Cookies'
+        }
+        : {
+            ariaLabel: 'Preferencias de cookies',
+            message: 'Utilizamos cookies de análisis (Google Analytics) para medir las visitas y mejorar el servicio.',
+            policyLabel: 'Política de Privacidad',
+            reject: 'Rechazar',
+            accept: 'Aceptar',
+            footerLink: 'Cookies'
+        };
+
+    function showCookieBanner() {
+        const existing = document.getElementById('cookieConsentBanner');
+        if (existing) {
+            existing.hidden = false;
+            return;
+        }
+
+        const banner = document.createElement('aside');
+        banner.id = 'cookieConsentBanner';
+        banner.className = 'cookie-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', cookieCopy.ariaLabel);
+
+        const inner = document.createElement('div');
+        inner.className = 'cookie-banner__inner';
+
+        const text = document.createElement('p');
+        text.className = 'cookie-banner__text';
+        text.textContent = cookieCopy.message + ' ';
+
+        const policyLink = document.createElement('a');
+        policyLink.className = 'cookie-banner__policy';
+        policyLink.href = '#privacyPolicyModal';
+        policyLink.textContent = cookieCopy.policyLabel;
+        text.appendChild(policyLink);
+
+        const actions = document.createElement('div');
+        actions.className = 'cookie-banner__actions';
+
+        const rejectBtn = document.createElement('button');
+        rejectBtn.type = 'button';
+        rejectBtn.className = 'cookie-banner__btn cookie-banner__btn--reject';
+        rejectBtn.textContent = cookieCopy.reject;
+        rejectBtn.addEventListener('click', function () {
+            localStorage.setItem(CONSENT_STORAGE_KEY, 'denied');
+            disableAnalytics();
+            banner.hidden = true;
+        });
+
+        const acceptBtn = document.createElement('button');
+        acceptBtn.type = 'button';
+        acceptBtn.className = 'cookie-banner__btn cookie-banner__btn--accept';
+        acceptBtn.textContent = cookieCopy.accept;
+        acceptBtn.addEventListener('click', function () {
+            localStorage.setItem(CONSENT_STORAGE_KEY, 'granted');
+            enableAnalytics();
+            banner.hidden = true;
+        });
+
+        actions.appendChild(rejectBtn);
+        actions.appendChild(acceptBtn);
+        inner.appendChild(text);
+        inner.appendChild(actions);
+        banner.appendChild(inner);
+        document.body.appendChild(banner);
+    }
+
+    const footerNav = document.querySelector('.footer__nav');
+    if (footerNav) {
+        const cookieSettingsBtn = document.createElement('button');
+        cookieSettingsBtn.type = 'button';
+        cookieSettingsBtn.className = 'footer__cookie-btn';
+        cookieSettingsBtn.textContent = cookieCopy.footerLink;
+        cookieSettingsBtn.addEventListener('click', showCookieBanner);
+        footerNav.appendChild(cookieSettingsBtn);
+    }
+
+    const savedConsent = localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (savedConsent === 'granted') {
+        enableAnalytics();
+    } else if (savedConsent !== 'denied') {
+        showCookieBanner();
+    }
 });

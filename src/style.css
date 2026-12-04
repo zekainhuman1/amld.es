@@ -1174,7 +1174,7 @@ textarea.contactUs__input {
 .modal {
   display: none;
   position: fixed;
-  z-index: 1;
+  z-index: 200;
   left: 0;
   top: 0;
   width: 100%;
@@ -1976,4 +1976,114 @@ textarea.contactUs__input {
 
 .footer__nav a:hover {
   text-decoration: underline;
+}
+
+.footer__cookie-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--color-bg);
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.footer__cookie-btn:hover {
+  text-decoration: underline;
+}
+
+.cookie-banner {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: calc(100% - 2rem);
+  max-width: 460px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-lg);
+  padding: 0.85rem 1.1rem;
+  z-index: 95;
+  box-sizing: border-box;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.cookie-banner__text {
+  flex: 1 1 280px;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+.cookie-banner__policy {
+  color: var(--color-brand);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cookie-banner__btn {
+  min-width: 108px;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-brand);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.cookie-banner__btn--reject {
+  background-color: var(--color-bg);
+  color: var(--color-brand);
+}
+
+.cookie-banner__btn--accept {
+  background-color: var(--color-brand);
+  color: var(--color-bg);
+}
+
+.cookie-banner__btn:hover {
+  opacity: 0.88;
+}
+
+@media (max-width: 601px) {
+  .cookie-banner {
+    left: 50%;
+    right: auto;
+    bottom: 0.65rem;
+    transform: translateX(-50%);
+    width: calc(100% - 1.25rem);
+    max-width: none;
+  }
+
+  .cookie-banner__actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .cookie-banner__btn {
+    flex: 1 1 0;
+  }
 }

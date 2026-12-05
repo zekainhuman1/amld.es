@@ -1957,6 +1957,34 @@ textarea.contactUs__input {
   font-size: var(--font-size-small);
 }
 
+.areas-list li a {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+.areas-list li a:hover {
+  text-decoration: underline;
+}
+
+.geo-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  font-weight: 700;
+}
+
+.geo-inline-links a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 770px) {
+  .geo-inline-links {
+    justify-content: center;
+  }
+}
+
 .faq__list {
   width: 100%;
   display: flex;

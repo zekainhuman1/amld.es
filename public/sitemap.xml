@@ -100,6 +100,96 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/empresas" />
   </url>
   <url>
+    <loc>https://amld.es/marbella</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/marbella" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/marbella" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/marbella" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/marbella</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/marbella" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/marbella" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/marbella" />
+  </url>
+  <url>
+    <loc>https://amld.es/malaga</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/malaga" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/malaga" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/malaga" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/malaga</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/malaga" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/malaga" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/malaga" />
+  </url>
+  <url>
+    <loc>https://amld.es/estepona</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/estepona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/estepona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/estepona" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/estepona</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/estepona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/estepona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/estepona" />
+  </url>
+  <url>
+    <loc>https://amld.es/sotogrande</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/sotogrande" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/sotogrande" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/sotogrande" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/sotogrande</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/sotogrande" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/sotogrande" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/sotogrande" />
+  </url>
+  <url>
+    <loc>https://amld.es/fuengirola-mijas</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/fuengirola-mijas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/fuengirola-mijas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/fuengirola-mijas" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/fuengirola-mijas</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/fuengirola-mijas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/fuengirola-mijas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/fuengirola-mijas" />
+  </url>
+  <url>
     <loc>https://amld.es/about</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>

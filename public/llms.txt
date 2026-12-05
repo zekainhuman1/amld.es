@@ -25,6 +25,11 @@
 - [Underfloor Heating Leaks (EN)](https://amld.es/en/underfloor-heating-leaks): Thermal imaging and tracer gas detection for underfloor heating and concealed damp.
 - [Comunidades y Empresas B2B (ES)](https://amld.es/empresas): Commercial, HOA, hotel & irrigation leak detection with Cause & Origin reports for insurers and Acosol/Hidralia.
 - [Commercial & HOA B2B (EN)](https://amld.es/en/commercial-b2b): Commercial networks, fire lines, HOAs, hotels, and insurance documentation.
+- [Marbella & Puerto Banús (ES / EN)](https://amld.es/marbella) | [EN](https://amld.es/en/marbella): Headquarters area covering Nueva Andalucía, San Pedro, Sierra Blanca, Elviria & La Zagaleta.
+- [Málaga (ES / EN)](https://amld.es/malaga) | [EN](https://amld.es/en/malaga): City & metropolitan leak detection across El Limonar, Pedregalejo, Teatinos & Alhaurín.
+- [Estepona & New Golden Mile (ES / EN)](https://amld.es/estepona) | [EN](https://amld.es/en/estepona): Pools, villas & communities across Cancelada, Selwo, Casares Costa & Manilva.
+- [Sotogrande & Cádiz (ES / EN)](https://amld.es/sotogrande) | [EN](https://amld.es/en/sotogrande): Estates, golf resorts & irrigation mains across Valderrama, La Alcaidesa & San Roque.
+- [Fuengirola, Mijas & Benalmádena (ES / EN)](https://amld.es/fuengirola-mijas) | [EN](https://amld.es/en/fuengirola-mijas): Apartments, villas & communal pools along Mijas Costa, La Cala & Torremolinos.
 - [Sobre Nosotros (ES)](https://amld.es/about): Company background, 7-person technical team, 25+ years experience, and 1-year warranty.
 - [About Us (EN)](https://amld.es/en/about): English overview of AMLD's 7-person team, methodology, and service guarantees.
 - [Contacto 24/7 (ES)](https://amld.es/contact): Marbella office NAP details, direct phones, WhatsApp 24/7, and inquiry form.

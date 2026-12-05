@@ -8,6 +8,8 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://amld.es/uk" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://amld.es/ru" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/" />
   </url>
   <url>
@@ -17,7 +19,85 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://amld.es/uk" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://amld.es/ru" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/" />
+  </url>
+  <url>
+    <loc>https://amld.es/uk</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://amld.es/uk" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://amld.es/ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/" />
+  </url>
+  <url>
+    <loc>https://amld.es/ru</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://amld.es/uk" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://amld.es/ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/" />
+  </url>
+  <url>
+    <loc>https://amld.es/piscinas</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/piscinas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/pool-leak-detection" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/piscinas" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/pool-leak-detection</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/piscinas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/pool-leak-detection" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/piscinas" />
+  </url>
+  <url>
+    <loc>https://amld.es/suelo-radiante</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/suelo-radiante" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/underfloor-heating-leaks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/suelo-radiante" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/underfloor-heating-leaks</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/suelo-radiante" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/underfloor-heating-leaks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/suelo-radiante" />
+  </url>
+  <url>
+    <loc>https://amld.es/empresas</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/empresas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/commercial-b2b" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/empresas" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/commercial-b2b</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/empresas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/commercial-b2b" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/empresas" />
   </url>
   <url>
     <loc>https://amld.es/about</loc>

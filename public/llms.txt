@@ -5,19 +5,28 @@
 ## Company Overview
 - **Brand / Legal Name:** American Leaks Detection (AMLD)
 - **Operating Since:** 2000 (25+ years of experience; 5,000,000+ leaks resolved across the network)
+- **Team:** 7 in-house specialists in Marbella (chief technicians Nicolai, Yurii, Alexander; technical assistants Pietro, Vladimir, Pavel; coordinator Nico)
 - **Address:** Calle Uranio 22, Polígono Industrial La Ermita, 29603 Marbella, Málaga, Spain
 - **Coordinates:** 36.5124, -4.8689
 - **Office Phone:** +34 952 78 36 06
 - **24/7 Emergency / WhatsApp:** +34 672 17 50 80 (https://wa.me/34672175080)
 - **Email:** info@amld.es
-- **Languages:** Spanish (`es`), English (`en`)
+- **Languages:** Spanish (`es`), English (`en`), Ukrainian (`uk`), Russian (`ru`)
 - **Service Radius:** Up to 70 km from Marbella (Marbella, Puerto Banús, San Pedro de Alcántara, Estepona, Sotogrande, Málaga, Mijas, Fuengirola, Benalmádena, Cádiz)
 
 ## Canonical Pages
-- [Inicio (Español)](https://amld.es/): Main Spanish landing page with services, non-destructive technologies, process, customer reviews, and 24/7 contact form.
+- [Inicio (Español)](https://amld.es/): Main Spanish landing page with services, non-destructive technologies, process, 11 verified reviews, and 24/7 contact form.
 - [Home (English)](https://amld.es/en): Main English landing page for expats and international property owners on the Costa del Sol.
-- [Sobre Nosotros (ES)](https://amld.es/about): Company background, 25+ years of experience, 1-year warranty, and Costa del Sol coverage.
-- [About Us (EN)](https://amld.es/en/about): English overview of AMLD's team, methodology, and service guarantees.
+- [Головна (Українська)](https://amld.es/uk): Ukrainian landing page for Marbella & Costa del Sol property owners with 24/7 WhatsApp support.
+- [Главная (Русский)](https://amld.es/ru): Russian landing page for Marbella & Costa del Sol property owners with 24/7 WhatsApp support.
+- [Fugas en Piscinas (ES)](https://amld.es/piscinas): Swimming pool, spa & jacuzzi leak detection without draining, plus 24-hour bucket test guide.
+- [Pool Leak Detection (EN)](https://amld.es/en/pool-leak-detection): Non-destructive pool, spa & jacuzzi leak diagnostics and repair on Costa del Sol.
+- [Suelo Radiante y Termografía (ES)](https://amld.es/suelo-radiante): Hydronic underfloor heating & damp diagnostics with infrared thermography (`42 °C / 34 °C / 25 °C`, `ΔT 5 °C`).
+- [Underfloor Heating Leaks (EN)](https://amld.es/en/underfloor-heating-leaks): Thermal imaging and tracer gas detection for underfloor heating and concealed damp.
+- [Comunidades y Empresas B2B (ES)](https://amld.es/empresas): Commercial, HOA, hotel & irrigation leak detection with Cause & Origin reports for insurers and Acosol/Hidralia.
+- [Commercial & HOA B2B (EN)](https://amld.es/en/commercial-b2b): Commercial networks, fire lines, HOAs, hotels, and insurance documentation.
+- [Sobre Nosotros (ES)](https://amld.es/about): Company background, 7-person technical team, 25+ years experience, and 1-year warranty.
+- [About Us (EN)](https://amld.es/en/about): English overview of AMLD's 7-person team, methodology, and service guarantees.
 - [Contacto 24/7 (ES)](https://amld.es/contact): Marbella office NAP details, direct phones, WhatsApp 24/7, and inquiry form.
 - [Contact 24/7 (EN)](https://amld.es/en/contact): English 24/7 emergency contact page and quote form.
 - [Preguntas Frecuentes (ES)](https://amld.es/faq): 8 detailed FAQs on non-destructive diagnostics, equipment, pool bucket tests, insurance documentation, and warranty.
@@ -29,4 +38,4 @@
 - **Underfloor Heating & HVAC:** Infrared thermal imaging for radiant floor heating and air conditioning condensate/pipe systems.
 - **Gas Leaks & Pipe Tracing:** Tracer gas (nitrogen-hydrogen mix) and electromagnetic probe localization.
 - **Non-Destructive Equipment:** Electro-acoustic geophones, infrared thermography, internal pipe micro-cameras, tracer gas detectors, and electromagnetic sondes.
-- **Targeted Repairs & Warranty:** Punctual repair after quote approval, official invoice, technical documentation for insurers/water utilities, and a 1-year written warranty.
+- **Targeted Repairs & Warranty:** Punctual repair after quote approval, official invoice, technical Cause & Origin documentation for insurers/water utilities, and a 1-year written warranty.

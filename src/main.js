@@ -2,7 +2,8 @@
 // import './style.min.css';
 
 document.addEventListener("DOMContentLoaded", function () {
-    const pageLang = (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'es';
+    const rawLang = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
+    const pageLang = ['es', 'en', 'uk', 'ru'].includes(rawLang) ? rawLang : 'es';
     const content = document.querySelector(".reviews__content");
     const items = document.querySelectorAll(".reviews__item");
     const pagination = document.querySelector(".reviews__pagination");
@@ -270,8 +271,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    const formMsgs = pageLang === 'en'
-        ? {
+    const FORM_MESSAGES = {
+        en: {
             nameRequired: "Name is required.",
             contactRequired: "Either email or phone is required.",
             invalidEmail: "Invalid email format.",
@@ -282,8 +283,8 @@ document.addEventListener("DOMContentLoaded", function () {
             sentSuccess: "Message sent successfully!",
             genericError: "An error occurred.",
             serverError: "The server is not responding. Please try again later."
-        }
-        : {
+        },
+        es: {
             nameRequired: "El nombre es obligatorio.",
             contactRequired: "Indica un correo electrónico o un teléfono.",
             invalidEmail: "Formato de correo electrónico no válido.",
@@ -294,7 +295,33 @@ document.addEventListener("DOMContentLoaded", function () {
             sentSuccess: "¡Mensaje enviado correctamente!",
             genericError: "Se ha producido un error.",
             serverError: "El servidor no responde. Inténtalo más tarde."
-        };
+        },
+        uk: {
+            nameRequired: "Вкажіть ваше ім'я.",
+            contactRequired: "Вкажіть електронну пошту або телефон.",
+            invalidEmail: "Некоректний формат електронної пошти.",
+            invalidPhone: "Телефон має містити щонайменше 10 цифр.",
+            privacyRequired: "Потрібно погодитися з політикою конфіденційності.",
+            turnstileFailed: "Помилка перевірки. Спробуйте ще раз.",
+            spamDetected: "Виявлено підозрілу активність.",
+            sentSuccess: "Повідомлення успішно надіслано!",
+            genericError: "Сталася помилка.",
+            serverError: "Сервер не відповідає. Спробуйте пізніше."
+        },
+        ru: {
+            nameRequired: "Укажите ваше имя.",
+            contactRequired: "Укажите email или телефон.",
+            invalidEmail: "Некорректный формат email.",
+            invalidPhone: "Телефон должен содержать не менее 10 цифр.",
+            privacyRequired: "Необходимо согласиться с политикой конфиденциальности.",
+            turnstileFailed: "Ошибка проверки. Попробуйте еще раз.",
+            spamDetected: "Обнаружена подозрительная активность.",
+            sentSuccess: "Сообщение успешно отправлено!",
+            genericError: "Произошла ошибка.",
+            serverError: "Сервер не отвечает. Попробуйте позже."
+        }
+    };
+    const formMsgs = FORM_MESSAGES[pageLang] || FORM_MESSAGES.es;
 
     // Пошта
     if (contactForm) {
@@ -433,18 +460,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const languageButton = document.getElementById("languageSwitcher");
     if (languageButton) {
         languageButton.addEventListener("click", function () {
-            let path = window.location.pathname.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
-            if (path === "/index") path = "/";
-            if (path === "/en/index") path = "/en";
+            const targetLang = pageLang === 'es' ? 'en' : 'es';
+            const altLink = document.querySelector(`link[rel="alternate"][hreflang="${targetLang}"]`);
             let newPath;
-            if (path === "/en") {
-                newPath = "/";
-            } else if (path.startsWith("/en/")) {
-                newPath = path.slice(3) || "/";
-            } else if (path === "/") {
-                newPath = "/en";
-            } else {
-                newPath = "/en" + path;
+            if (altLink && altLink.href) {
+                try {
+                    const parsed = new URL(altLink.href);
+                    newPath = parsed.pathname || "/";
+                } catch (_) {
+                    newPath = null;
+                }
+            }
+            if (!newPath) {
+                let path = window.location.pathname.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+                if (path === "/index") path = "/";
+                if (path === "/en/index") path = "/en";
+                if (path === "/en" || path === "/uk" || path === "/ru") {
+                    newPath = path === "/en" ? "/" : "/en";
+                } else if (path.startsWith("/en/")) {
+                    newPath = path.slice(3) || "/";
+                } else {
+                    newPath = path === "/" ? "/en" : "/en" + path;
+                }
             }
             localStorage.setItem("selectedLanguage", newPath);
             window.location.href = newPath;
@@ -568,23 +605,41 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    const cookieCopy = pageLang === 'en'
-        ? {
+    const COOKIE_COPY_MAP = {
+        en: {
             ariaLabel: 'Cookie preferences',
             message: 'We use analytics cookies (Google Analytics) to measure visits and improve our service.',
             policyLabel: 'Privacy Policy',
             reject: 'Reject',
             accept: 'Accept',
             footerLink: 'Cookies'
-        }
-        : {
+        },
+        es: {
             ariaLabel: 'Preferencias de cookies',
             message: 'Utilizamos cookies de análisis (Google Analytics) para medir las visitas y mejorar el servicio.',
             policyLabel: 'Política de Privacidad',
             reject: 'Rechazar',
             accept: 'Aceptar',
             footerLink: 'Cookies'
-        };
+        },
+        uk: {
+            ariaLabel: 'Налаштування файлів cookie',
+            message: 'Ми використовуємо аналітичні файли cookie (Google Analytics) для вимірювання відвідувань і покращення сервісу.',
+            policyLabel: 'Політика конфіденційності',
+            reject: 'Відхилити',
+            accept: 'Прийняти',
+            footerLink: 'Cookies'
+        },
+        ru: {
+            ariaLabel: 'Настройки файлов cookie',
+            message: 'Мы используем аналитические файлы cookie (Google Analytics) для измерения посещаемости и улучшения сервиса.',
+            policyLabel: 'Политика конфиденциальности',
+            reject: 'Отклонить',
+            accept: 'Принять',
+            footerLink: 'Cookies'
+        }
+    };
+    const cookieCopy = COOKIE_COPY_MAP[pageLang] || COOKIE_COPY_MAP.es;
 
     function showCookieBanner() {
         const existing = document.getElementById('cookieConsentBanner');

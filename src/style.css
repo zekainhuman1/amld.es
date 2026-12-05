@@ -329,6 +329,10 @@
   background-color: #1e88e5;
 }
 
+.burger-menu__callNow img {
+  filter: brightness(0) invert(1);
+}
+
 .container> :not(.dangerous) {
   width: 100%;
   margin: 0 auto;
@@ -1750,7 +1754,9 @@ textarea.contactUs__input {
 }
 
 .page-hero .callNow,
-.page-hero .messageUs {
+.page-hero .messageUs,
+.not-found__actions .callNow,
+.not-found__actions .messageUs {
   margin: 0;
   height: 3rem;
   min-height: 3rem;
@@ -2086,4 +2092,89 @@ textarea.contactUs__input {
   .cookie-banner__btn {
     flex: 1 1 0;
   }
+}
+
+.dangerous .section-cta-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.dangerous .section-cta-link {
+  background-color: var(--color-brand);
+  color: var(--color-bg);
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--box-shadow-md);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dangerous .section-cta-link:hover {
+  opacity: 1;
+  background-color: #2464b8;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.container > .not-found {
+  margin: var(--spacing-xl) auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  max-width: 760px;
+  text-align: center;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-sm);
+}
+
+.not-found__img {
+  display: block;
+  margin: 0 auto var(--spacing-sm) auto;
+  max-width: 440px;
+  width: 100%;
+  height: auto;
+}
+
+.not-found__quip {
+  font-family: Cyntho, 'Cyntho Fallback', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  color: var(--color-accent);
+  margin: 0 0 var(--spacing-md) 0;
+  line-height: 1.45;
+}
+
+.not-found__quip span {
+  display: block;
+  color: var(--color-brand);
+  font-size: 0.95em;
+  margin-top: 0.2rem;
+}
+
+.not-found__code {
+  font-family: Cyntho, 'Cyntho Fallback', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-accent);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-xs);
 }

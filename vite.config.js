@@ -1,5 +1,62 @@
 import { resolve } from 'path'
+import { existsSync } from 'fs'
 import { defineConfig } from 'vite'
+
+/**
+ * Емулює clean-URL рерайт із public/.htaccess у локальних серверах (npm run dev / preview),
+ * щоб працювали /en, /about, /en/about, /contact, /faq та 404.html без .html у URL.
+ */
+function cleanUrlsDevMiddleware() {
+    const rewriteHandler = (req, res, next) => {
+        if (!req.url || req.method !== 'GET') return next()
+        const [pathname, search = ''] = req.url.split('?')
+        if (pathname.startsWith('/@') || pathname.startsWith('/src/') || pathname.startsWith('/node_modules/')) {
+            return next()
+        }
+        const cleanPath = pathname.replace(/\/+$/, '') || '/'
+        if (cleanPath === '/' || pathname.includes('.')) return next()
+
+        const candidate = resolve(__dirname, cleanPath.slice(1) + '.html')
+        if (existsSync(candidate)) {
+            req.url = `${cleanPath}.html${search ? '?' + search : ''}`
+            return next()
+        }
+
+        const publicCandidate = resolve(__dirname, 'public', cleanPath.slice(1))
+        if (existsSync(publicCandidate)) return next()
+
+        res.statusCode = 404
+        req.url = '/404.html'
+        return next()
+    }
+
+    return {
+        name: 'clean-urls-dev-middleware',
+        configureServer(server) {
+            server.middlewares.use(rewriteHandler)
+        },
+        configurePreviewServer(server) {
+            server.middlewares.use((req, res, next) => {
+                if (!req.url || req.method !== 'GET') return next()
+                const [pathname, search = ''] = req.url.split('?')
+                const cleanPath = pathname.replace(/\/+$/, '') || '/'
+                if (cleanPath === '/' || pathname.includes('.')) return next()
+
+                const distHtml = resolve(__dirname, 'dist', cleanPath.slice(1) + '.html')
+                if (existsSync(distHtml)) {
+                    req.url = `${cleanPath}.html${search ? '?' + search : ''}`
+                    return next()
+                }
+                const distFile = resolve(__dirname, 'dist', cleanPath.slice(1))
+                if (existsSync(distFile)) return next()
+
+                res.statusCode = 404
+                req.url = '/404.html'
+                return next()
+            })
+        },
+    }
+}
 
 /**
  * Вбудовує зібраний CSS безпосередньо в HTML під час production-збірки,
@@ -36,7 +93,7 @@ function inlineBundledCss() {
 }
 
 export default defineConfig({
-    plugins: [inlineBundledCss()],
+    plugins: [cleanUrlsDevMiddleware(), inlineBundledCss()],
     build: {
         rollupOptions: {
             input: {
@@ -48,6 +105,7 @@ export default defineConfig({
                 enAbout: resolve(__dirname, 'en/about.html'),
                 enContact: resolve(__dirname, 'en/contact.html'),
                 enFaq: resolve(__dirname, 'en/faq.html'),
+                notFound: resolve(__dirname, '404.html'),
             },
         },
     },

@@ -18,6 +18,9 @@ RewriteRule ^en$ en.html [NC,L]
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([^\.]+)$ $1.html [NC,L]
 
+# Кастомна сторінка 404 (віддає статус HTTP 404 із корисними кнопками та контактами)
+ErrorDocument 404 /404.html
+
 # MIME тип для Web App Manifest
 AddType application/manifest+json .json
 

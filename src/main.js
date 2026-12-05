@@ -2,6 +2,7 @@
 // import './style.min.css';
 
 document.addEventListener("DOMContentLoaded", function () {
+    const pageLang = (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'es';
     const content = document.querySelector(".reviews__content");
     const items = document.querySelectorAll(".reviews__item");
     const pagination = document.querySelector(".reviews__pagination");
@@ -122,36 +123,89 @@ document.addEventListener("DOMContentLoaded", function () {
         setInterval(nextHeroItem, 6000);
     }
 
-    // Модальне вікно політики конфіденційності
-    function toggleModal() {
-        const modal = document.getElementById('privacyPolicyModal');
-        if (!modal) return;
-        const isExpanded = modal.getAttribute('aria-hidden') === 'false';
-        modal.setAttribute('aria-hidden', isExpanded ? 'true' : 'false');
-        const closeBtn = document.querySelector('.close');
-        if (closeBtn) closeBtn.setAttribute('aria-expanded', String(!isExpanded));
-        modal.style.display = isExpanded ? "none" : "block";
+    // Модальне вікно політики конфіденційності з focus trap, Escape та поверненням фокусу
+    const privacyModal = document.getElementById('privacyPolicyModal');
+    const closeModalBtn = privacyModal ? privacyModal.querySelector('.close') : document.querySelector('.close');
+    let lastFocusedBeforeModal = null;
+
+    function getModalFocusableElements() {
+        if (!privacyModal) return [];
+        return Array.from(privacyModal.querySelectorAll(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null);
+    }
+
+    function openModal(triggerEl) {
+        if (!privacyModal) return;
+        lastFocusedBeforeModal = triggerEl || document.activeElement;
+        privacyModal.setAttribute('aria-hidden', 'false');
+        privacyModal.setAttribute('aria-modal', 'true');
+        if (closeModalBtn) closeModalBtn.setAttribute('aria-expanded', 'true');
+        privacyModal.style.display = "block";
+        document.body.style.overflow = "hidden";
+        const focusables = getModalFocusableElements();
+        const targetFocus = closeModalBtn || focusables[0] || privacyModal;
+        requestAnimationFrame(() => targetFocus.focus());
+    }
+
+    function closeModal() {
+        if (!privacyModal || privacyModal.getAttribute('aria-hidden') === 'true') return;
+        privacyModal.setAttribute('aria-hidden', 'true');
+        if (closeModalBtn) closeModalBtn.setAttribute('aria-expanded', 'false');
+        privacyModal.style.display = "none";
+        document.body.style.overflow = "";
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+            lastFocusedBeforeModal.focus();
+            lastFocusedBeforeModal = null;
+        }
     }
 
     document.addEventListener("click", function (event) {
         const privacyTrigger = event.target.closest("a[href='#privacyPolicyModal']");
         if (privacyTrigger) {
             event.preventDefault();
-            toggleModal();
+            if (privacyModal && privacyModal.getAttribute('aria-hidden') === 'false') {
+                closeModal();
+            } else {
+                openModal(privacyTrigger);
+            }
         }
     });
 
-    const closeModalBtn = document.getElementsByClassName("close")[0];
     if (closeModalBtn) {
-        closeModalBtn.addEventListener("click", function () {
-            toggleModal();
-        });
+        closeModalBtn.addEventListener("click", closeModal);
     }
 
     window.addEventListener("click", function (event) {
-        const modal = document.getElementById("privacyPolicyModal");
-        if (modal && event.target == modal) {
-            toggleModal();
+        if (privacyModal && event.target === privacyModal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (!privacyModal || privacyModal.getAttribute('aria-hidden') !== 'false') return;
+        if (event.key === "Escape") {
+            event.preventDefault();
+            closeModal();
+            return;
+        }
+        if (event.key === "Tab") {
+            const focusables = getModalFocusableElements();
+            if (!focusables.length) {
+                event.preventDefault();
+                return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey) {
+                if (document.activeElement === first || !privacyModal.contains(document.activeElement)) {
+                    event.preventDefault();
+                    last.focus();
+                }
+            } else if (document.activeElement === last || !privacyModal.contains(document.activeElement)) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     });
 
@@ -216,6 +270,32 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    const formMsgs = pageLang === 'en'
+        ? {
+            nameRequired: "Name is required.",
+            contactRequired: "Either email or phone is required.",
+            invalidEmail: "Invalid email format.",
+            invalidPhone: "Phone must contain at least 10 digits.",
+            privacyRequired: "You must agree to the privacy policy.",
+            turnstileFailed: "Verification failed. Please try again.",
+            spamDetected: "Spam detected.",
+            sentSuccess: "Message sent successfully!",
+            genericError: "An error occurred.",
+            serverError: "The server is not responding. Please try again later."
+        }
+        : {
+            nameRequired: "El nombre es obligatorio.",
+            contactRequired: "Indica un correo electrónico o un teléfono.",
+            invalidEmail: "Formato de correo electrónico no válido.",
+            invalidPhone: "El teléfono debe contener al menos 10 dígitos.",
+            privacyRequired: "Debes aceptar la política de privacidad.",
+            turnstileFailed: "Error de verificación. Inténtalo de nuevo.",
+            spamDetected: "Actividad sospechosa detectada.",
+            sentSuccess: "¡Mensaje enviado correctamente!",
+            genericError: "Se ha producido un error.",
+            serverError: "El servidor no responde. Inténtalo más tarde."
+        };
+
     // Пошта
     if (contactForm) {
         contactForm.addEventListener('submit', async function (event) {
@@ -231,31 +311,31 @@ document.addEventListener("DOMContentLoaded", function () {
             errorElem.style.color = '';
 
             if (!name) {
-                errorElem.textContent = "Name is required.";
+                errorElem.textContent = formMsgs.nameRequired;
                 errorElem.style.color = 'red';
                 return;
             }
 
             if (!email && !phone) {
-                errorElem.textContent = "Either email or phone is required.";
+                errorElem.textContent = formMsgs.contactRequired;
                 errorElem.style.color = 'red';
                 return;
             }
 
             if (email && !/^[^\s@]+@[^\s@.]+\.[^\s@.]{2,}$/.test(email)) {
-                errorElem.textContent = "Invalid email format.";
+                errorElem.textContent = formMsgs.invalidEmail;
                 errorElem.style.color = 'red';
                 return;
             }
 
             if (phone && !/^\d{10,}$/.test(phone)) {
-                errorElem.textContent = "Phone must contain at least 10 digits.";
+                errorElem.textContent = formMsgs.invalidPhone;
                 errorElem.style.color = 'red';
                 return;
             }
 
             if (!privacyChecked) {
-                errorElem.textContent = "You must agree to the privacy policy.";
+                errorElem.textContent = formMsgs.privacyRequired;
                 errorElem.style.color = 'red';
                 return;
             }
@@ -265,14 +345,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const turnstileToken = turnstileField ? turnstileField.value : '';
 
             if (!turnstileToken) {
-                errorElem.textContent = "Verification failed. Please try again.";
+                errorElem.textContent = formMsgs.turnstileFailed;
                 errorElem.style.color = 'red';
                 return;
             }
 
             const honeypot = document.getElementById('website').value;
             if (honeypot) {
-                errorElem.textContent = "Spam detected.";
+                errorElem.textContent = formMsgs.spamDetected;
                 errorElem.style.color = 'red';
                 return;
             }
@@ -289,7 +369,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (result.success) {
                     this.reset();
-                    errorElem.textContent = "Message sent successfully!";
+                    errorElem.textContent = formMsgs.sentSuccess;
                     errorElem.style.color = 'green';
                     trackEvent('generate_lead', {
                         event_category: 'lead',
@@ -298,11 +378,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         page_language: pageLang
                     });
                 } else {
-                    errorElem.textContent = result.error || "An error occurred.";
+                    errorElem.textContent = result.error || formMsgs.genericError;
                     errorElem.style.color = 'red';
                 }
             } catch (err) {
-                errorElem.textContent = "The server is not responding. Please try again later.";
+                errorElem.textContent = formMsgs.serverError;
                 errorElem.style.color = 'red';
             }
         });
@@ -313,10 +393,30 @@ document.addEventListener("DOMContentLoaded", function () {
     const navMenu = document.querySelector('.nav__menu');
     const burgerLines = document.querySelectorAll('.burger-menu__line');
 
+    function closeBurgerMenu() {
+        if (!navMenu || !burgerMenu) return;
+        navMenu.classList.remove('nav__menu--open');
+        burgerLines.forEach(line => line.classList.remove('burger-menu__line--open'));
+        burgerMenu.setAttribute('aria-expanded', 'false');
+    }
+
     if (burgerMenu && navMenu) {
+        burgerMenu.setAttribute('aria-expanded', 'false');
         burgerMenu.addEventListener('click', () => {
-            navMenu.classList.toggle('nav__menu--open');
+            const isOpen = navMenu.classList.toggle('nav__menu--open');
             burgerLines.forEach(line => line.classList.toggle('burger-menu__line--open'));
+            burgerMenu.setAttribute('aria-expanded', String(isOpen));
+        });
+        navMenu.addEventListener('click', (event) => {
+            if (event.target.closest('a')) {
+                closeBurgerMenu();
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navMenu.classList.contains('nav__menu--open')) {
+                closeBurgerMenu();
+                burgerMenu.focus();
+            }
         });
     }
 
@@ -333,7 +433,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const languageButton = document.getElementById("languageSwitcher");
     if (languageButton) {
         languageButton.addEventListener("click", function () {
-            const path = window.location.pathname.replace(/\/+$/, "") || "/";
+            let path = window.location.pathname.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+            if (path === "/index") path = "/";
+            if (path === "/en/index") path = "/en";
             let newPath;
             if (path === "/en") {
                 newPath = "/";
@@ -374,7 +476,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // GA4, Consent Mode v2 (GDPR / AEPD) та події конверсій
     const GA_MEASUREMENT_ID = 'G-4D77SR04G2';
     const CONSENT_STORAGE_KEY = 'amld_cookie_consent';
-    const pageLang = (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'es';
     let gaInitialized = false;
 
     function ensureGtagStub() {

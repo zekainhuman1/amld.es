@@ -459,32 +459,92 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const languageButton = document.getElementById("languageSwitcher");
     if (languageButton) {
-        languageButton.addEventListener("click", function () {
-            const targetLang = pageLang === 'es' ? 'en' : 'es';
+        const LANG_OPTIONS = [
+            { lang: "es", code: "ES", label: "Español", fallback: "/" },
+            { lang: "en", code: "EN", label: "English", fallback: "/en" },
+            { lang: "uk", code: "UA", label: "Українська", fallback: "/uk" },
+            { lang: "ru", code: "RU", label: "Русский", fallback: "/ru" }
+        ];
+
+        const resolveLanguageUrl = (targetLang) => {
+            if (targetLang === "uk") return "/uk";
+            if (targetLang === "ru") return "/ru";
             const altLink = document.querySelector(`link[rel="alternate"][hreflang="${targetLang}"]`);
-            let newPath;
             if (altLink && altLink.href) {
                 try {
                     const parsed = new URL(altLink.href);
-                    newPath = parsed.pathname || "/";
+                    return parsed.pathname || (targetLang === "en" ? "/en" : "/");
                 } catch (_) {
-                    newPath = null;
+                    // Fallback below
                 }
             }
-            if (!newPath) {
-                let path = window.location.pathname.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
-                if (path === "/index") path = "/";
-                if (path === "/en/index") path = "/en";
-                if (path === "/en" || path === "/uk" || path === "/ru") {
-                    newPath = path === "/en" ? "/" : "/en";
-                } else if (path.startsWith("/en/")) {
-                    newPath = path.slice(3) || "/";
-                } else {
-                    newPath = path === "/" ? "/en" : "/en" + path;
-                }
+            let path = window.location.pathname.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+            if (path === "/index") path = "/";
+            if (path === "/en/index") path = "/en";
+            if (path === "/uk" || path === "/ru") {
+                return targetLang === "en" ? "/en" : "/";
             }
-            localStorage.setItem("selectedLanguage", newPath);
-            window.location.href = newPath;
+            if (targetLang === "es") {
+                return path === "/en" ? "/" : (path.startsWith("/en/") ? path.slice(3) || "/" : path);
+            }
+            return path === "/" ? "/en" : (path.startsWith("/en") ? path : "/en" + path);
+        };
+
+        const wrapper = languageButton.closest(".lang-switcher") || languageButton.parentElement;
+        const menu = document.createElement("ul");
+        menu.className = "lang__menu";
+        menu.setAttribute("role", "menu");
+        menu.hidden = true;
+
+        LANG_OPTIONS.forEach((opt) => {
+            const li = document.createElement("li");
+            li.setAttribute("role", "none");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "lang__option" + (opt.lang === pageLang ? " lang__option--active" : "");
+            btn.setAttribute("role", "menuitemradio");
+            btn.setAttribute("aria-checked", opt.lang === pageLang ? "true" : "false");
+            btn.innerHTML = `<span>${opt.label}</span><span class="lang__option-code">${opt.code}</span>`;
+            btn.addEventListener("click", () => {
+                const targetUrl = resolveLanguageUrl(opt.lang);
+                localStorage.setItem("selectedLanguage", targetUrl);
+                menu.hidden = true;
+                languageButton.setAttribute("aria-expanded", "false");
+                if (opt.lang !== pageLang) {
+                    window.location.href = targetUrl;
+                }
+            });
+            li.appendChild(btn);
+            menu.appendChild(li);
+        });
+
+        wrapper.appendChild(menu);
+
+        const closeMenu = () => {
+            if (!menu.hidden) {
+                menu.hidden = true;
+                languageButton.setAttribute("aria-expanded", "false");
+            }
+        };
+
+        languageButton.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = !menu.hidden;
+            menu.hidden = isOpen;
+            languageButton.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!wrapper.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !menu.hidden) {
+                closeMenu();
+                languageButton.focus();
+            }
         });
     }
 

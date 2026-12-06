@@ -774,4 +774,33 @@ document.addEventListener("DOMContentLoaded", function () {
     } else if (savedConsent !== 'denied') {
         showCookieBanner();
     }
+
+    document.querySelectorAll('[data-map-src]').forEach(function (mapBtn) {
+        mapBtn.addEventListener('click', function () {
+            const frameWrap = mapBtn.closest('.map-box')?.querySelector('.map-box__frame');
+            const mapSrc = mapBtn.getAttribute('data-map-src');
+            if (!frameWrap || !mapSrc) return;
+            const iframe = document.createElement('iframe');
+            iframe.src = mapSrc;
+            iframe.title = mapBtn.getAttribute('data-map-title') || 'Google Maps — American Leaks Detection Marbella';
+            iframe.width = '100%';
+            iframe.height = '360';
+            iframe.loading = 'lazy';
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            frameWrap.innerHTML = '';
+            frameWrap.appendChild(iframe);
+        });
+    });
+
+    document.querySelectorAll('a[href="#contactUs"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            const nameInput = document.getElementById('name');
+            if (nameInput) {
+                setTimeout(function () {
+                    nameInput.focus({ preventScroll: true });
+                }, 380);
+            }
+        });
+    });
 });

@@ -462,14 +462,14 @@
 
 h2 {
   text-align: center;
-  max-width: 80vw;
-  width: max-content;
+  max-width: 100%;
+  width: fit-content;
   display: inline-block;
   position: relative;
   font-family: Cyntho, 'Cyntho Fallback', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   font-size: var(--font-size-h2);
   font-weight: 600;
-  line-height: var(--font-size-h2);
+  line-height: 1.25;
   color: var(--color-brand);
   letter-spacing: 0.08em;
   margin-bottom: var(--spacing-xl);
@@ -2581,6 +2581,20 @@ textarea.contactUs__input {
   align-items: center;
   gap: var(--spacing-sm) var(--spacing-md);
   margin-bottom: var(--spacing-md);
+}
+
+.map-box__header > div {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.map-box__header h3 {
+  color: var(--color-brand);
+  margin: 0 0 0.35rem 0;
+}
+
+.map-box__header p {
+  margin: 0;
 }
 
 .map-box__actions {

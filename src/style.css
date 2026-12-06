@@ -422,7 +422,6 @@
   margin: var(--spacing-lg) 0;
   padding: var(--spacing-md);
   cursor: pointer;
-  transition: background-color 0.3s ease;
   border-radius: 3rem;
   text-align: center;
   text-transform: uppercase;
@@ -431,8 +430,6 @@
   box-shadow: none;
   -webkit-transition: .2s ease;
   transition: .2s ease;
-  border: none;
-  cursor: pointer;
   white-space: nowrap;
 
 

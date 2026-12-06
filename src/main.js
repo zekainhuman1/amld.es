@@ -456,9 +456,25 @@ document.addEventListener("DOMContentLoaded", function () {
             { lang: "ru", code: "RU", label: "Русский", fallback: "/ru" }
         ];
 
+        const normalizeSlashes = (value) => {
+            let clean = value;
+            while (clean.includes("//")) {
+                clean = clean.replaceAll("//", "/");
+            }
+            return clean;
+        };
+
+        const trimTrailingSlashes = (value) => {
+            let end = value.length;
+            while (end > 1 && value[end - 1] === "/") {
+                end -= 1;
+            }
+            return value.slice(0, end) || "/";
+        };
+
         const sanitizeSameOriginPath = (candidate, fallbackPath) => {
             if (typeof candidate !== "string") return fallbackPath;
-            const clean = candidate.replace(/\/+/g, "/");
+            const clean = normalizeSlashes(candidate);
             if (!/^\/[a-zA-Z0-9\-_/]*$/.test(clean) || clean.startsWith("//")) {
                 return fallbackPath;
             }
@@ -480,7 +496,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     // Fallback below
                 }
             }
-            let path = window.location.pathname.replace(/\/+/g, "/").replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+            let path = trimTrailingSlashes(normalizeSlashes(window.location.pathname).replace(/\.html$/i, ""));
             if (path === "/index") path = "/";
             if (path === "/en/index") path = "/en";
             if (path === "/uk" || path === "/ru") {
@@ -502,7 +518,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         LANG_OPTIONS.forEach((opt) => {
             const li = document.createElement("li");
-            li.setAttribute("role", "none");
+            li.setAttribute("role", "presentation");
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "lang__option" + (opt.lang === pageLang ? " lang__option--active" : "");

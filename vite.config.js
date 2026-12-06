@@ -6,6 +6,14 @@ import { defineConfig } from 'vite'
  * Емулює clean-URL рерайт із public/.htaccess у локальних серверах (npm run dev / preview),
  * щоб працювали /en, /about, /en/about, /contact, /faq та 404.html без .html у URL.
  */
+function stripTrailingSlashes(pathname) {
+    let end = pathname.length
+    while (end > 1 && pathname[end - 1] === '/') {
+        end -= 1
+    }
+    return pathname.slice(0, end) || '/'
+}
+
 function cleanUrlsDevMiddleware() {
     const rewriteHandler = (req, res, next) => {
         if (!req.url || req.method !== 'GET') return next()
@@ -13,7 +21,7 @@ function cleanUrlsDevMiddleware() {
         if (pathname.startsWith('/@') || pathname.startsWith('/src/') || pathname.startsWith('/node_modules/')) {
             return next()
         }
-        const cleanPath = pathname.replace(/\/+$/, '') || '/'
+        const cleanPath = stripTrailingSlashes(pathname)
         if (cleanPath === '/' || pathname.includes('.')) return next()
 
         const candidate = resolve(__dirname, cleanPath.slice(1) + '.html')
@@ -39,7 +47,7 @@ function cleanUrlsDevMiddleware() {
             server.middlewares.use((req, res, next) => {
                 if (!req.url || req.method !== 'GET') return next()
                 const [pathname, search = ''] = req.url.split('?')
-                const cleanPath = pathname.replace(/\/+$/, '') || '/'
+                const cleanPath = stripTrailingSlashes(pathname)
                 if (cleanPath === '/' || pathname.includes('.')) return next()
 
                 const distHtml = resolve(__dirname, 'dist', cleanPath.slice(1) + '.html')

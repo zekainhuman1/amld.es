@@ -36,6 +36,11 @@
 - [Contact 24/7 (EN)](https://amld.es/en/contact): English 24/7 emergency contact page and quote form.
 - [Preguntas Frecuentes (ES)](https://amld.es/faq): 8 detailed FAQs on non-destructive diagnostics, equipment, pool bucket tests, insurance documentation, and warranty.
 - [Frequently Asked Questions (EN)](https://amld.es/en/faq): English FAQ covering diagnostics without breaking tiles, methods, pricing factors, and coverage.
+- [Casos y Guías Costa del Sol (ES)](https://amld.es/casos): Technical field guides for pool bucket testing, underfloor heating thermography, and Cause & Origin water leak reports.
+- [Cases & Guides Costa del Sol (EN)](https://amld.es/en/cases): English homeowner and B2B diagnostic guides hub.
+- [Prueba del Cubo en Piscinas (ES)](https://amld.es/casos/prueba-del-cubo-piscina) | [Pool Bucket Test (EN)](https://amld.es/en/cases/pool-bucket-test): 24-hour bucket test protocol to distinguish normal evaporation from pool leaks without draining.
+- [Termografía Suelo Radiante (ES)](https://amld.es/casos/fuga-suelo-radiante-termografia) | [Underfloor Heating Thermography (EN)](https://amld.es/en/cases/underfloor-heating-thermal-imaging): Calibrated 42/34 °C thermal imaging + tracer gas diagnostics opening just a single tile.
+- [Informe Seguro y Acosol (ES)](https://amld.es/casos/informe-fuga-agua-seguro-acosol) | [Insurance & Acosol Report (EN)](https://amld.es/en/cases/water-leak-report-insurance-acosol): Water meter check and Cause & Origin report requirements for Spanish insurers and Acosol/Hidralia rebates.
 
 ## Core Services & Detection Methods
 - **Property & Garden Leaks:** Pressurized domestic water lines, bathrooms, walls, underground garden irrigation, and main supply lines.

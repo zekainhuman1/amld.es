@@ -146,8 +146,9 @@
   list-style-type: none;
   flex-direction: row;
   justify-content: space-between;
-  gap: var(--spacing-lg);
+  gap: clamp(0.85rem, 1.5vw, var(--spacing-lg));
   padding: 0;
+  white-space: nowrap;
 }
 
 .nav__menu-item {
@@ -2091,7 +2092,9 @@ textarea.contactUs__input {
 .geo-inline-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.65rem;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  font-size: 0.92rem;
   font-weight: 700;
 }
 
@@ -2099,6 +2102,7 @@ textarea.contactUs__input {
   color: var(--color-brand);
   text-decoration: underline;
   text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 @media (max-width: 770px) {
@@ -2161,14 +2165,16 @@ textarea.contactUs__input {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 0.9rem;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
   margin-bottom: var(--spacing-sm);
 }
 
 .footer__nav a {
   color: var(--color-bg);
   text-decoration: none;
-  font-size: var(--font-size-small);
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .footer__nav a:hover {
@@ -2181,7 +2187,8 @@ textarea.contactUs__input {
   padding: 0;
   color: var(--color-bg);
   font-family: inherit;
-  font-size: var(--font-size-small);
+  font-size: 0.82rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 

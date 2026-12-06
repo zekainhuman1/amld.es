@@ -11,8 +11,10 @@ RewriteRule ^(.*)$ https://amld.es/$1 [R=301,L,NE]
 # Прибираємо зайвий слеш на кінці URL (крім кореня /), напр. /en/ → /en, /en/about/ → /en/about
 RewriteRule ^(.+)/$ https://amld.es/$1 [R=301,L,NE]
 
-# Явно обслуговуємо /en файлом en.html, навіть якщо існує папка /en/ для підсторінок
+# Явно обслуговуємо /en, /casos та /en/cases відповідними HTML-файлами, навіть якщо існують однойменні папки
 RewriteRule ^en$ en.html [NC,L]
+RewriteRule ^casos$ casos.html [NC,L]
+RewriteRule ^en/cases$ en/cases.html [NC,L]
 
 # Перенаправлення без .html (працює для /about, /contact, /faq та /en/about тощо)
 RewriteCond %{REQUEST_FILENAME}.html -f

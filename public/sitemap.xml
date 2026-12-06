@@ -243,4 +243,76 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/faq" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/faq" />
   </url>
+  <url>
+    <loc>https://amld.es/casos</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/cases</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos" />
+  </url>
+  <url>
+    <loc>https://amld.es/casos/prueba-del-cubo-piscina</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos/prueba-del-cubo-piscina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases/pool-bucket-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos/prueba-del-cubo-piscina" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/cases/pool-bucket-test</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos/prueba-del-cubo-piscina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases/pool-bucket-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos/prueba-del-cubo-piscina" />
+  </url>
+  <url>
+    <loc>https://amld.es/casos/fuga-suelo-radiante-termografia</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos/fuga-suelo-radiante-termografia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases/underfloor-heating-thermal-imaging" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos/fuga-suelo-radiante-termografia" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/cases/underfloor-heating-thermal-imaging</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos/fuga-suelo-radiante-termografia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases/underfloor-heating-thermal-imaging" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos/fuga-suelo-radiante-termografia" />
+  </url>
+  <url>
+    <loc>https://amld.es/casos/informe-fuga-agua-seguro-acosol</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos/informe-fuga-agua-seguro-acosol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases/water-leak-report-insurance-acosol" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos/informe-fuga-agua-seguro-acosol" />
+  </url>
+  <url>
+    <loc>https://amld.es/en/cases/water-leak-report-insurance-acosol</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amld.es/casos/informe-fuga-agua-seguro-acosol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amld.es/en/cases/water-leak-report-insurance-acosol" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amld.es/casos/informe-fuga-agua-seguro-acosol" />
+  </url>
 </urlset>

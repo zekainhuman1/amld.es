@@ -447,16 +447,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // керування станом кнопки submit
-    const privacyPolicyCheckbox = document.getElementById('privacyPolicy');
-    const submitButton = document.querySelector('.contactUs__button');
-
-    if (privacyPolicyCheckbox && submitButton) {
-        privacyPolicyCheckbox.addEventListener('change', function () {
-            submitButton.disabled = !this.checked;
-        });
-    }
-
     const languageButton = document.getElementById("languageSwitcher");
     if (languageButton) {
         const LANG_OPTIONS = [
@@ -466,28 +456,42 @@ document.addEventListener("DOMContentLoaded", function () {
             { lang: "ru", code: "RU", label: "Русский", fallback: "/ru" }
         ];
 
+        const sanitizeSameOriginPath = (candidate, fallbackPath) => {
+            if (typeof candidate !== "string") return fallbackPath;
+            const clean = candidate.replace(/\/+/g, "/");
+            if (!/^\/[a-zA-Z0-9\-_/]*$/.test(clean) || clean.startsWith("//")) {
+                return fallbackPath;
+            }
+            return clean;
+        };
+
         const resolveLanguageUrl = (targetLang) => {
+            const fallbackPath = targetLang === "en" ? "/en" : "/";
             if (targetLang === "uk") return "/uk";
             if (targetLang === "ru") return "/ru";
             const altLink = document.querySelector(`link[rel="alternate"][hreflang="${targetLang}"]`);
             if (altLink && altLink.href) {
                 try {
-                    const parsed = new URL(altLink.href);
-                    return parsed.pathname || (targetLang === "en" ? "/en" : "/");
+                    const parsed = new URL(altLink.href, window.location.origin);
+                    if (parsed.origin === window.location.origin) {
+                        return sanitizeSameOriginPath(parsed.pathname || fallbackPath, fallbackPath);
+                    }
                 } catch (_) {
                     // Fallback below
                 }
             }
-            let path = window.location.pathname.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+            let path = window.location.pathname.replace(/\/+/g, "/").replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
             if (path === "/index") path = "/";
             if (path === "/en/index") path = "/en";
             if (path === "/uk" || path === "/ru") {
-                return targetLang === "en" ? "/en" : "/";
+                return fallbackPath;
             }
             if (targetLang === "es") {
-                return path === "/en" ? "/" : (path.startsWith("/en/") ? path.slice(3) || "/" : path);
+                const candidate = path === "/en" ? "/" : (path.startsWith("/en/") ? path.slice(3) || "/" : path);
+                return sanitizeSameOriginPath(candidate, "/");
             }
-            return path === "/" ? "/en" : (path.startsWith("/en") ? path : "/en" + path);
+            const candidate = path === "/" ? "/en" : (path.startsWith("/en") ? path : "/en" + path);
+            return sanitizeSameOriginPath(candidate, "/en");
         };
 
         const wrapper = languageButton.closest(".lang-switcher") || languageButton.parentElement;
@@ -506,12 +510,15 @@ document.addEventListener("DOMContentLoaded", function () {
             btn.setAttribute("aria-checked", opt.lang === pageLang ? "true" : "false");
             btn.innerHTML = `<span>${opt.label}</span><span class="lang__option-code">${opt.code}</span>`;
             btn.addEventListener("click", () => {
-                const targetUrl = resolveLanguageUrl(opt.lang);
-                localStorage.setItem("selectedLanguage", targetUrl);
+                const safePath = sanitizeSameOriginPath(resolveLanguageUrl(opt.lang), opt.fallback);
+                localStorage.setItem("selectedLanguage", safePath);
                 menu.hidden = true;
                 languageButton.setAttribute("aria-expanded", "false");
                 if (opt.lang !== pageLang) {
-                    window.location.href = targetUrl;
+                    const dest = new URL(safePath, window.location.origin);
+                    if (dest.origin === window.location.origin) {
+                        window.location.assign(dest.href);
+                    }
                 }
             });
             li.appendChild(btn);

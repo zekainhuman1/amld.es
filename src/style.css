@@ -2653,3 +2653,45 @@ textarea.contactUs__input {
   border: 0;
   border-radius: var(--border-radius);
 }
+
+.article-meta {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--spacing-sm);
+}
+
+.comparison-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: var(--spacing-md);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  box-shadow: var(--box-shadow-sm);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--font-size-small);
+  min-width: 520px;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.comparison-table thead th {
+  background: var(--color-surface);
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom: 0;
+}

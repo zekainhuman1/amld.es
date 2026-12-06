@@ -3,12 +3,14 @@
 > Non-destructive water, swimming pool, underfloor heating, and gas leak detection and repair across Marbella and the Costa del Sol (Spain), operating 24/7 with over 25 years of experience and a 1-year written repair warranty.
 
 ## Company Overview
-- **Brand / Legal Name:** American Leaks Detection (AMLD)
+- **Legal Entity:** AMLD7 MARBELLA, S.L. (CIF/Tax ID: B01595685), trading as American Leaks Detection (AMLD)
 - **Operating Since:** 2000 (25+ years of experience; 5,000,000+ leaks resolved across the network)
+- **Operating Model:** 24/7 mobile dispatch on site (Calle Uranio 22 is a technical warehouse & fleet parking base; no walk-in public reception)
 - **Team:** 7 in-house specialists in Marbella (chief technicians Nicolai, Yurii, Alexander; technical assistants Pietro, Vladimir, Pavel; coordinator Nico)
-- **Address:** Calle Uranio 22, Polígono Industrial La Ermita, 29603 Marbella, Málaga, Spain
-- **Coordinates:** 36.5124, -4.8689
-- **Office Phone:** +34 952 78 36 06
+- **Dispatch Base Address:** Calle Uranio 22, Polígono Industrial La Ermita, 29603 Marbella, Málaga, Spain
+- **Coordinates:** 36.512201, -4.869013
+- **Google Maps Profile:** https://maps.app.goo.gl/aRtNq7xrSbaVwaucA
+- **Dispatch Landline:** +34 952 78 36 06
 - **24/7 Emergency / WhatsApp:** +34 672 17 50 80 (https://wa.me/34672175080)
 - **Email:** info@amld.es
 - **Languages:** Spanish (`es`), English (`en`), Ukrainian (`uk`), Russian (`ru`)

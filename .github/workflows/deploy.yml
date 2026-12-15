@@ -47,3 +47,28 @@ jobs:
           local-dir: dist/
           server-dir: public_html/
           timeout: 60000
+
+      - name: Notify IndexNow (Bing / AI Search)
+        continue-on-error: true
+        run: |
+          node -e '
+            const fs = require("fs");
+            const key = "9e189baac33bdc9e2104f31af8e24815";
+            const keyLocation = `https://amld.es/${key}.txt`;
+            const xml = fs.readFileSync("public/sitemap.xml", "utf8");
+            const urlList = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim()).filter(Boolean);
+            (async () => {
+              const keyRes = await fetch(keyLocation);
+              console.log("IndexNow key check:", keyRes.status);
+              const res = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({ host: "amld.es", key, keyLocation, urlList }),
+              });
+              console.log(`IndexNow submitted ${urlList.length} URLs -> HTTP ${res.status}`);
+              if (!res.ok && res.status !== 202) {
+                console.error(await res.text());
+                process.exit(1);
+              }
+            })();
+          '

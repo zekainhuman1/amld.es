@@ -8,6 +8,22 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.amld\.es$ [NC]
 RewriteRule ^(.*)$ https://amld.es/$1 [R=301,L,NE]
 
+# Застарілі WordPress-посилання amld.es (1-кроковий 301 без зайвого редиректу на слеш)
+RewriteCond %{QUERY_STRING} (^|&)page_id=45(&|$) [NC]
+RewriteRule ^$ https://amld.es/contact [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)page_id=[0-9]+(&|$) [NC]
+RewriteRule ^$ https://amld.es/ [R=301,L,QSD]
+
+RewriteRule ^(quienes-somos|about-us)/?$ https://amld.es/about [R=301,L,NC,QSD]
+RewriteRule ^contacta/?$ https://amld.es/contact [R=301,L,NC,QSD]
+RewriteRule ^spain/?$ https://amld.es/ [R=301,L,NC,QSD]
+RewriteRule ^el-test-del-cubo/?$ https://amld.es/casos/prueba-del-cubo-piscina [R=301,L,NC,QSD]
+RewriteRule ^damp/?$ https://amld.es/suelo-radiante [R=301,L,NC,QSD]
+RewriteRule ^en/about-us/?$ https://amld.es/en/about [R=301,L,NC,QSD]
+RewriteRule ^en/(home|water-leak-detection)/?$ https://amld.es/en [R=301,L,NC,QSD]
+RewriteRule ^en/the-bucket-test/?$ https://amld.es/en/cases/pool-bucket-test [R=301,L,NC,QSD]
+RewriteRule ^en/(thermography(/.*)?|damp)/?$ https://amld.es/en/underfloor-heating-leaks [R=301,L,NC,QSD]
+
 # Прибираємо зайвий слеш на кінці URL (крім кореня /), напр. /en/ → /en, /en/about/ → /en/about
 RewriteRule ^(.+)/$ https://amld.es/$1 [R=301,L,NE]
 

@@ -489,7 +489,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (altLink && altLink.href) {
                 try {
                     const parsed = new URL(altLink.href, window.location.origin);
-                    if (parsed.origin === window.location.origin) {
+                    if (parsed.origin === window.location.origin || parsed.hostname === "amld.es") {
                         return sanitizeSameOriginPath(parsed.pathname || fallbackPath, fallbackPath);
                     }
                 } catch (_) {

@@ -2863,11 +2863,16 @@ textarea.contactUs__input {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.case-feature + .field-gallery {
+  margin-top: var(--spacing-lg);
+}
+
 @media (max-width: 871px) {
   .field-gallery--2,
   .before-after-grid,
   .before-after-grid--2 {
     grid-template-columns: 1fr;
+    gap: var(--spacing-md);
   }
 
   .case-feature {

@@ -46,6 +46,7 @@ AddType application/manifest+json .json
 AddType image/webp .webp
 AddType image/avif .avif
 AddType font/woff2 .woff2
+AddType video/mp4 .mp4
 
 # Безпека: Вимкнути доступ до прихованих файлів (починаються з .)
 <FilesMatch "^\.">
@@ -69,6 +70,7 @@ AddType font/woff2 .woff2
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/avif "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
@@ -96,8 +98,8 @@ AddType font/woff2 .woff2
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  # Зображення та іконки: 30 днів
-  <FilesMatch "\.(avif|webp|png|jpg|jpeg|gif|svg|ico)$">
+  # Зображення, іконки та відео: 30 днів
+  <FilesMatch "\.(avif|webp|png|jpg|jpeg|gif|svg|ico|mp4)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
